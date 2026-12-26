@@ -79,16 +79,17 @@ def main():
     start = end - timedelta(days=DAYS)
     teams, warnings, processed = {}, [], 0
     selected = []
-    for display, aliases, country in TARGETS:
-        matches = [x for x in available if any(norm(a) == norm(x.get("league_name")) for a in aliases)]
-        if not matches and display == "PSL":
-            matches = [x for x in available if "premier soccer league" in norm(x.get("league_name")) or
-                       ("south africa" in norm(x.get("country_name")) and "premier" in norm(x.get("league_name")))]
-        if not matches:
-            warnings.append(f"{display}: not present in this account's league catalogue")
-            print(f"{display}: not available in subscription catalogue")
+    # Use every competition actually returned by this API account. This keeps the
+    # dashboard useful on a limited/free plan instead of assuming all nine target
+    # leagues are included. Known competitions get the app's preferred display name.
+    for league_row in available:
+        actual_name = str(league_row.get("league_name") or "").strip()
+        if not actual_name or not league_row.get("league_key"):
             continue
-        league_row = matches[0]
+        match = next(((display, country) for display, aliases, country in TARGETS
+                      if norm(actual_name) in [norm(alias) for alias in aliases]), None)
+        display, country = match if match else (
+            actual_name, str(league_row.get("country_name") or "Unknown"))
         league = {"id": str(league_row.get("league_key")), "name": display, "country": country}
         selected.append(league)
         try:
