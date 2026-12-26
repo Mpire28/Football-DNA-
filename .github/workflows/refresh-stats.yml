@@ -31,7 +31,7 @@ jobs:
         run: python scripts/build_stats.py
       - name: Publish key-free data snapshot
         run: |
-          if git diff --quiet -- data/football-data.json; then
+          if git diff --quiet -- data/football-data.json && git ls-files --error-unmatch data/football-data.json >/dev/null 2>&1; then
             echo "Statistics snapshot has not changed."
             exit 0
           fi
