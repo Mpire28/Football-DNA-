@@ -2,20 +2,29 @@
 
 Football DNA is an installable, mobile-first football statistics dashboard.
 
-## Competitions planned
-Premier League, Championship, La Liga, Bundesliga, Serie A, Ligue 1, South African PSL, UEFA Champions League and UEFA Europa League.
+## Competitions
+- Premier League (API-Football league 39)
+- Championship (40)
+- La Liga (140)
+- Bundesliga (78)
+- Serie A (135)
+- Ligue 1 (61)
+- South African PSL (288)
+- UEFA Champions League (2)
+- UEFA Europa League (3)
 
-## Current build
-- Responsive dashboard foundation
-- Competition, team and analysis-window selectors
-- Team pattern cards for corners, cards, goals and match trends
-- PWA manifest and basic offline shell
+## Live data pipeline
+- GitHub Actions runs `scripts/build_stats.py` using the `API_FOOTBALL_KEY` repository secret.
+- The job fetches up to five recent completed matches per competition and requests fixture statistics.
+- It aggregates corners, yellow/red cards, shots, fouls, goals and recurring match trends by team.
+- A key-free snapshot is published to `data/football-data.json`, which the public dashboard reads.
+- A scheduled refresh runs daily at 03:20 UTC; a manual refresh can be started from Actions.
 
-## Important data note
-The current dashboard uses clearly labelled illustrative placeholder values. It does not yet fetch live match data and must not be used as a source of betting predictions.
+## Security
+The API key is used only inside the GitHub Actions runner. It is never placed in browser JavaScript, the published JSON snapshot, or the repository source. Do not paste the key into chat or commit it to Git.
 
-## Next development step
-Connect a licensed football data provider through a server-side API proxy. Store the provider key as a GitHub Actions secret or backend environment variable; never place API keys in browser JavaScript or commit them to this repository.
+## Data limitations
+The dashboard currently analyses up to five recent completed matches per team. Provider coverage varies by competition and fixture; missing statistics are flagged in the snapshot warnings. These are descriptive statistics, not betting advice or guarantees of future results. Confirm sample size and source coverage before interpreting a metric.
 
 ## Deploy
 Enable GitHub Pages in repository Settings → Pages → Deploy from a branch → main → /(root).
