@@ -7,36 +7,26 @@ Premier League, Championship, La Liga, Bundesliga, Serie A, Ligue 1, South Afric
 
 ## Statistics and features
 - Recent form and win/draw/loss record
-- Corners, yellow cards, red cards, shots on target, total shots and fouls
+- Corners, yellow cards, red cards, shots on target, total shots and fouls (where supplied by the provider)
 - Goals scored and conceded per match
 - Scoring frequency, both-teams-to-score, over/under 2.5 goals and clean sheets
-- Home/away scoring profile
-- Team comparison and recent match history
+- Home/away scoring profile, team comparison and recent match history
 
 ## Data pipeline
-- GitHub Actions runs `scripts/build_stats.py` with the `API_FOOTBALL_KEY` repository secret.
-- It retrieves recent completed fixtures and fixture statistics from API-Football.
-- A key-free JSON snapshot is published at `data/football-data.json`.
-- Scheduled refresh runs daily; a manual refresh is available in Actions.
+- AllSportsAPI Football API V2 is the data provider.
+- GitHub Actions uses the repository secret `ALLSPORTS_API_KEY` to retrieve the league catalogue and recent fixtures.
+- The workflow analyses the latest completed fixtures in a rolling 120-day window and publishes a key-free snapshot at `data/football-data.json`.
+- Scheduled refresh runs daily; manual refresh is available in Actions.
+- The manual **Verify AllSportsAPI connection** workflow checks whether the key is accepted and reports which selected competitions appear in the subscription catalogue.
 
-## Important season limitation
-The current API-Football plan responded that the 2026 season is not available and that Free plans can access seasons 2022–2024. The workflow therefore currently requests season 2024 so it can return data on this plan. This is a historical dataset, not current 2026/27 form. Upgrade the API plan if you need current-season coverage, then update `FOOTBALL_SEASON` in the workflow.
-
-The dashboard displays the season and sample size. A team may have fewer matches than the competition-wide fixture count because only the most recent selected fixtures are analysed. Missing provider statistics must not be treated as confirmed zero.
+## Coverage and data quality
+AllSportsAPI documents its league catalogue and fixtures endpoints as subscription-dependent. Actual league and statistic coverage must be verified against the connected account. Some match statistics may be absent; missing values are not confirmed zero. The app shows the sample size used for each team. The current snapshot is recent form within the configured rolling date window, not a complete historical archive.
 
 ## Security
-The API key is used only inside GitHub Actions and is never sent to the browser or included in the published JSON. Never commit or share the key.
+The API key is used only inside GitHub Actions. The provider requires the key as an `APIkey` request parameter; it must never be placed in browser code, published JSON, logs, or committed files. Keep it stored only as the GitHub Actions secret `ALLSPORTS_API_KEY`.
 
 ## Responsible use
-Statistics describe past matches and do not guarantee future outcomes. Check the sample size, season, opponent strength and data coverage before drawing conclusions.
+Statistics describe past matches and do not guarantee future outcomes. Check sample size, provider coverage, opponent strength and data availability before drawing conclusions.
 
 ## Deploy
 GitHub Pages → Settings → Pages → Deploy from a branch → main → /(root).
-
-
-## Sportradar secondary provider (coverage discovery)
-- Sportradar Soccer API v4 is being added as a secondary data source; API-Football remains the existing statistics provider.
-- Add the repository Actions secret `SPORTRADAR_API_KEY` before running the manual **Check Sportradar football coverage** workflow.
-- The workflow discovers the selected competitions, finds an enabled season, checks its Season Info coverage, and publishes a key-free report to `data/sportradar-coverage.json`.
-- Coverage differs by competition and season. The report must be reviewed before enabling Sportradar match-stat ingestion or merging provider figures.
-- Sportradar authentication uses the `x-api-key` HTTP header. Never place the key in browser code, a URL, or a committed file.
