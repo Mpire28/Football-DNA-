@@ -78,7 +78,9 @@ def main():
     end = date.today()
     start = end - timedelta(days=DAYS)
     teams, warnings, processed = {}, [], 0
-    selected = []
+    selected, upcoming = [], []
+    today = date.today()
+    future_end = today + timedelta(days=7)
     # Use every competition actually returned by this API account. This keeps the
     # dashboard useful on a limited/free plan instead of assuming all nine target
     # leagues are included. Known competitions get the app's preferred display name.
@@ -86,10 +88,13 @@ def main():
         actual_name = str(league_row.get("league_name") or "").strip()
         if not actual_name or not league_row.get("league_key"):
             continue
+        actual_country = str(league_row.get("country_name") or "").strip()
         match = next(((display, country) for display, aliases, country in TARGETS
-                      if norm(actual_name) in [norm(alias) for alias in aliases]), None)
-        display, country = match if match else (
-            actual_name, str(league_row.get("country_name") or "Unknown"))
+                      if norm(actual_name) in [norm(alias) for alias in aliases]
+                      and (country == "World" or norm(actual_country) == norm(country))), None)
+        if not match:
+            continue
+        display, country = match
         league = {"id": str(league_row.get("league_key")), "name": display, "country": country}
         selected.append(league)
         try:
@@ -101,6 +106,29 @@ def main():
         done = [f for f in fixtures if norm(f.get("event_status")) in ("finished", "ft", "after penalties", "after extra time")
                 or bool(score(f.get("event_final_result")))]
         done.sort(key=lambda f:(f.get("event_date") or "", f.get("event_time") or ""), reverse=True)
+        # Separate forward-looking fixture feed for the daily radar.
+        try:
+            future = api({"met":"Fixtures", "leagueId":league["id"],
+                          "from":today.isoformat(), "to":future_end.isoformat(),
+                          "timezone":"Africa/Johannesburg"})
+            for f in future if isinstance(future, list) else []:
+                if (f.get("event_date") or "") < today.isoformat():
+                    continue
+                if score(f.get("event_final_result")):
+                    continue
+                upcoming.append({
+                    "fixtureId": str(f.get("event_key") or ""),
+                    "date": f.get("event_date") or "",
+                    "time": f.get("event_time") or "",
+                    "league": display,
+                    "country": country,
+                    "homeTeamId": str(f.get("home_team_key") or ""),
+                    "awayTeamId": str(f.get("away_team_key") or ""),
+                    "homeTeam": f.get("event_home_team") or "Home",
+                    "awayTeam": f.get("event_away_team") or "Away"
+                })
+        except Exception as exc:
+            warnings.append(f"{display}: upcoming fixtures unavailable ({exc})")
         for fixture in done[:FIXTURES_PER_LEAGUE]:
             result = score(fixture.get("event_final_result") or fixture.get("event_ft_result"))
             if not result: continue
@@ -178,8 +206,9 @@ def main():
     result={"provider":"AllSportsAPI Football API V2","generatedAt":datetime.now(timezone.utc).isoformat(),
       "season":f"Recent {DAYS} days","dateFrom":start.isoformat(),"dateTo":end.isoformat(),
       "fixturesPerLeague":FIXTURES_PER_LEAGUE,"matchesProcessed":processed,"leagues":selected,
-      "teams":output,"warnings":warnings,
-      "dataNote":"Recent-match snapshot. Coverage depends on the AllSportsAPI subscription. Missing statistics are unavailable, not confirmed zero."}
+      "teams":output,"upcomingFixtures":sorted(upcoming,key=lambda x:(x["date"],x["time"])),
+      "warnings":warnings,
+      "dataNote":"Recent-match snapshot. Only the nine configured competitions matched by competition name and country are included. Coverage depends on the AllSportsAPI subscription. Missing statistics are unavailable, not confirmed zero."}
     os.makedirs("data",exist_ok=True)
     with open("data/football-data.json","w",encoding="utf-8") as f:
         json.dump(result,f,ensure_ascii=False,separators=(",",":"))
