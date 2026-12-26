@@ -1,30 +1,34 @@
 # Football DNA
 
-Football DNA is an installable, mobile-first football statistics dashboard.
+Football DNA is an installable, mobile-first football statistics dashboard for exploring team patterns.
 
 ## Competitions
-- Premier League (API-Football league 39)
-- Championship (40)
-- La Liga (140)
-- Bundesliga (78)
-- Serie A (135)
-- Ligue 1 (61)
-- South African PSL (288)
-- UEFA Champions League (2)
-- UEFA Europa League (3)
+Premier League, Championship, La Liga, Bundesliga, Serie A, Ligue 1, South African PSL, UEFA Champions League and UEFA Europa League.
 
-## Live data pipeline
-- GitHub Actions runs `scripts/build_stats.py` using the `API_FOOTBALL_KEY` repository secret.
-- The job fetches up to five recent completed matches per competition and requests fixture statistics.
-- It aggregates corners, yellow/red cards, shots, fouls, goals and recurring match trends by team.
-- A key-free snapshot is published to `data/football-data.json`, which the public dashboard reads.
-- A scheduled refresh runs daily at 03:20 UTC; a manual refresh can be started from Actions.
+## Statistics and features
+- Recent form and win/draw/loss record
+- Corners, yellow cards, red cards, shots on target, total shots and fouls
+- Goals scored and conceded per match
+- Scoring frequency, both-teams-to-score, over/under 2.5 goals and clean sheets
+- Home/away scoring profile
+- Team comparison and recent match history
+
+## Data pipeline
+- GitHub Actions runs `scripts/build_stats.py` with the `API_FOOTBALL_KEY` repository secret.
+- It retrieves recent completed fixtures and fixture statistics from API-Football.
+- A key-free JSON snapshot is published at `data/football-data.json`.
+- Scheduled refresh runs daily; a manual refresh is available in Actions.
+
+## Important season limitation
+The current API-Football plan responded that the 2026 season is not available and that Free plans can access seasons 2022–2024. The workflow therefore currently requests season 2024 so it can return data on this plan. This is a historical dataset, not current 2026/27 form. Upgrade the API plan if you need current-season coverage, then update `FOOTBALL_SEASON` in the workflow.
+
+The dashboard displays the season and sample size. A team may have fewer matches than the competition-wide fixture count because only the most recent selected fixtures are analysed. Missing provider statistics must not be treated as confirmed zero.
 
 ## Security
-The API key is used only inside the GitHub Actions runner. It is never placed in browser JavaScript, the published JSON snapshot, or the repository source. Do not paste the key into chat or commit it to Git.
+The API key is used only inside GitHub Actions and is never sent to the browser or included in the published JSON. Never commit or share the key.
 
-## Data limitations
-The dashboard currently analyses up to five recent completed matches per team. Provider coverage varies by competition and fixture; missing statistics are flagged in the snapshot warnings. These are descriptive statistics, not betting advice or guarantees of future results. Confirm sample size and source coverage before interpreting a metric.
+## Responsible use
+Statistics describe past matches and do not guarantee future outcomes. Check the sample size, season, opponent strength and data coverage before drawing conclusions.
 
 ## Deploy
-Enable GitHub Pages in repository Settings → Pages → Deploy from a branch → main → /(root).
+GitHub Pages → Settings → Pages → Deploy from a branch → main → /(root).
