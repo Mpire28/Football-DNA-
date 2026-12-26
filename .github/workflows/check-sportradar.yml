@@ -1,0 +1,39 @@
+name: Check Sportradar football coverage
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sportradar-coverage-check
+  cancel-in-progress: false
+
+jobs:
+  coverage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Discover competitions and verify season coverage
+        env:
+          SPORTRADAR_API_KEY: ${{ secrets.SPORTRADAR_API_KEY }}
+          SPORTRADAR_REQUEST_DELAY: "1.1"
+        run: python scripts/check_sportradar.py
+      - name: Publish key-free coverage report
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/sportradar-coverage.json
+          if git diff --cached --quiet; then
+            echo "Coverage report has not changed."
+            exit 0
+          fi
+          git commit -m "Add Sportradar competition coverage report"
+          git push
