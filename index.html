@@ -108,7 +108,7 @@ async function load(){
   if(!available.includes($('league').value))$('league').value=available[0];
   populateTeams();
   $('dataStatus').textContent='● DATA LOADED · '+db.matchesProcessed+' FIXTURES';
-  $('dataNote').textContent='Season '+db.season+' snapshot · '+db.matchesProcessed+' completed fixtures processed · generated '+new Date(db.generatedAt).toLocaleString()+'. Current API plan may restrict available seasons. This is historical data, not live 2026/27 form.';
+  $('dataNote').textContent='Provider: '+(db.provider||'football data')+' · '+(db.season||'Recent matches')+' snapshot · '+db.matchesProcessed+' completed fixtures processed · generated '+new Date(db.generatedAt).toLocaleString()+'. AllSportsAPI recent-match snapshot; competition and statistic coverage depends on your subscription.';
  }catch(e){
   $('dataStatus').textContent='● DATA NEEDS ATTENTION';
   $('insight').textContent=e.message;
