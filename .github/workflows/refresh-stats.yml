@@ -26,8 +26,8 @@ jobs:
       - name: Fetch recent match statistics
         env:
           API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
-          FOOTBALL_SEASON: "2026"
-          MATCHES_PER_LEAGUE: "5"
+          FOOTBALL_SEASON: "2024"
+          FIXTURES_PER_LEAGUE: "8"
         run: python scripts/build_stats.py
       - name: Publish key-free data snapshot
         run: |
