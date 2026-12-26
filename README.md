@@ -32,3 +32,11 @@ Statistics describe past matches and do not guarantee future outcomes. Check the
 
 ## Deploy
 GitHub Pages → Settings → Pages → Deploy from a branch → main → /(root).
+
+
+## Sportradar secondary provider (coverage discovery)
+- Sportradar Soccer API v4 is being added as a secondary data source; API-Football remains the existing statistics provider.
+- Add the repository Actions secret `SPORTRADAR_API_KEY` before running the manual **Check Sportradar football coverage** workflow.
+- The workflow discovers the selected competitions, finds an enabled season, checks its Season Info coverage, and publishes a key-free report to `data/sportradar-coverage.json`.
+- Coverage differs by competition and season. The report must be reviewed before enabling Sportradar match-stat ingestion or merging provider figures.
+- Sportradar authentication uses the `x-api-key` HTTP header. Never place the key in browser code, a URL, or a committed file.
