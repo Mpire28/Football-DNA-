@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07130f"><meta name="description" content="Football DNA — discover the statistical identity of football teams.">
+<link rel="manifest" href="manifest.json"><title>Football DNA</title>
+<style>
+:root{--bg:#07130f;--panel:#101f19;--panel2:#162820;--line:#294237;--text:#f3f8f4;--muted:#9aafa3;--green:#b8f36b;--lime:#d8ff9a;--red:#ff8b82}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#1c3a2a 0,transparent 45%),var(--bg);color:var(--text);font:15px/1.5 Inter,system-ui,Segoe UI,sans-serif}
+header{max-width:1120px;margin:auto;padding:24px 22px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #20372c}
+.brand{display:flex;gap:12px;align-items:center;font-weight:900;letter-spacing:.08em}.mark{width:40px;height:40px;border-radius:12px;background:var(--green);color:#102016;display:grid;place-items:center;font-size:21px;font-weight:1000}
+.tag{color:var(--green);font-size:11px;letter-spacing:.16em;font-weight:800}
+main{max-width:1120px;margin:0 auto;padding:36px 22px 70px}.hero{display:flex;justify-content:space-between;gap:24px;align-items:end;margin-bottom:28px}.hero h1{font-size:clamp(32px,6vw,54px);line-height:1.02;margin:8px 0 12px;letter-spacing:-.04em}.hero p{color:var(--muted);max-width:590px;margin:0}.status{border:1px solid #4a683e;color:var(--green);padding:8px 12px;border-radius:99px;font-size:12px;white-space:nowrap}
+.controls,.panel{background:linear-gradient(145deg,var(--panel),#0d1a14);border:1px solid var(--line);border-radius:18px;padding:20px}.controls{display:grid;grid-template-columns:1.2fr 1fr 1fr auto;gap:14px;align-items:end;margin-bottom:18px}
+label{display:block;color:var(--muted);font-size:12px;margin-bottom:7px}select,button{font:inherit;border-radius:10px;padding:12px 13px;width:100%;border:1px solid #365346;background:#0b1812;color:var(--text)}button{background:var(--green);color:#102016;border:0;font-weight:850;cursor:pointer}button:hover{background:var(--lime)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:16px 0}.panel h2{font-size:16px;margin:0 0 14px}.metric{font-size:32px;font-weight:900;letter-spacing:-.04em}.muted{color:var(--muted);font-size:12px}.metric-row{display:flex;justify-content:space-between;align-items:center;gap:12px}.pill{font-size:11px;color:var(--green);background:#203a29;padding:5px 8px;border-radius:99px}
+.bar{height:8px;background:#263b30;border-radius:99px;overflow:hidden;margin:9px 0 14px}.bar span{height:100%;display:block;background:linear-gradient(90deg,#80c94d,var(--green));border-radius:99px}
+.pattern{padding:12px 0;border-bottom:1px solid #263b30}.pattern:last-child{border:0}.pattern-top{display:flex;justify-content:space-between;gap:12px}.pattern strong{font-size:14px}.pattern b{color:var(--green)}
+.two{display:grid;grid-template-columns:1.1fr .9fr;gap:16px}.notice{border:1px solid #675b32;background:#292516;color:#e8dca8;border-radius:12px;padding:12px 14px;font-size:12px;margin-top:16px}
+footer{max-width:1120px;margin:auto;padding:0 22px 28px;color:#71877a;font-size:12px}
+@media(max-width:760px){.hero{display:block}.status{display:inline-block;margin-top:18px}.controls{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr}}
+@media(max-width:440px){.controls,.grid{grid-template-columns:1fr}.hero h1{font-size:38px}}
+</style></head>
+<body>
+<header><div class="brand"><div class="mark">D</div><div>FOOTBALL <span style="color:var(--green)">DNA</span><div class="tag">THE GAME, DECODED</div></div></div><span class="muted">BETA · v0.1</span></header>
+<main>
+<section class="hero"><div><div class="tag">TEAM PERFORMANCE INTELLIGENCE</div><h1>Every team has a<br><span style="color:var(--green)">statistical identity.</span></h1><p>Explore the patterns behind corners, cards, goals, attacking pressure and defensive behaviour. Turn match data into a clearer picture of how teams play.</p></div><div class="status">● FOUNDATION BUILD</div></section>
+<section class="controls">
+<div><label for="league">Competition</label><select id="league"><option>Premier League</option><option>Championship</option><option>La Liga</option><option>Bundesliga</option><option>Serie A</option><option>Ligue 1</option><option>PSL</option><option>Champions League</option><option>Europa League</option></select></div>
+<div><label for="team">Team</label><select id="team"><option>Arsenal</option><option>Liverpool</option><option>Manchester City</option><option>Manchester United</option><option>Chelsea</option><option>Tottenham</option><option>Newcastle United</option><option>Aston Villa</option></select></div>
+<div><label for="period">Analysis window</label><select id="period"><option value="5">Last 5 matches</option><option value="10" selected>Last 10 matches</option><option value="20">Last 20 matches</option><option value="season">Current season</option></select></div>
+<div><button id="analyse">Analyse team</button></div>
+</section>
+<div class="grid">
+<article class="panel"><div class="muted">AVERAGE CORNERS</div><div class="metric" id="corners">6.2</div><div class="muted">per match · illustrative</div></article>
+<article class="panel"><div class="muted">AVERAGE CARDS</div><div class="metric" id="cards">2.1</div><div class="muted">per match · illustrative</div></article>
+<article class="panel"><div class="muted">AVERAGE GOALS</div><div class="metric" id="goals">1.8</div><div class="muted">scored per match · illustrative</div></article>
+</div>
+<section class="two">
+<article class="panel"><h2>Team DNA · common match patterns</h2>
+<div class="pattern"><div class="pattern-top"><strong>Wins the corner count</strong><b>Frequent</b></div><div class="bar"><span style="width:78%"></span></div><div class="muted">Share of matches with more corners than the opponent</div></div>
+<div class="pattern"><div class="pattern-top"><strong>Receives yellow cards</strong><b>Moderate</b></div><div class="bar"><span style="width:46%"></span></div><div class="muted">Disciplinary trend across the selected window</div></div>
+<div class="pattern"><div class="pattern-top"><strong>Scores at least once</strong><b>Frequent</b></div><div class="bar"><span style="width:84%"></span></div><div class="muted">Matches with one or more goals scored</div></div>
+<div class="pattern"><div class="pattern-top"><strong>Over 2.5 total goals</strong><b>Occasional</b></div><div class="bar"><span style="width:57%"></span></div><div class="muted">Matches with three or more combined goals</div></div>
+</article>
+<article class="panel"><h2>What the numbers suggest</h2><p id="insight" style="font-size:16px;line-height:1.7">This sample profile suggests a team that creates attacking pressure and regularly forces corners. Check opponent strength, home/away splits and recent form before drawing conclusions.</p><div class="notice">DEMO DATA: These figures are illustrative placeholders, not live team statistics or betting predictions. Live analysis will be enabled after a football data provider API is connected.</div></article>
+</section>
+</main><footer>Football DNA · Built for deeper understanding of the game. Statistics are descriptive, not guarantees of future results.</footer>
+<script>
+const profiles={
+'Arsenal':[6.2,2.1,1.8], 'Liverpool':[6.8,1.8,2.1], 'Manchester City':[6.5,1.5,2.2],
+'Manchester United':[5.1,2.3,1.5], 'Chelsea':[5.7,2.4,1.7], 'Tottenham':[5.9,2.2,1.9],
+'Newcastle United':[5.8,2.0,1.8], 'Aston Villa':[5.4,2.1,1.7]
+};
+document.getElementById('analyse').addEventListener('click',()=>{
+ const t=document.getElementById('team').value, l=document.getElementById('league').value, p=document.getElementById('period').value;
+ const d=profiles[t]||[5.4,2.0,1.6];
+ document.getElementById('corners').textContent=d[0].toFixed(1);
+ document.getElementById('cards').textContent=d[1].toFixed(1);
+ document.getElementById('goals').textContent=d[2].toFixed(1);
+ document.getElementById('insight').textContent=t+' profile selected in '+l+'. This preview uses illustrative sample values for '+(p==='season'?'the season': 'the last '+p+' matches')+'. Once live match data is connected, this section will explain recurring strengths, weaknesses and statistical tendencies.';
+});
+if('serviceWorker' in navigator) window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script></body></html>
