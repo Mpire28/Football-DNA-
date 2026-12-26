@@ -39,6 +39,9 @@ jobs:
           print("AllSportsAPI key accepted.")
           print("Leagues available on this subscription:",len(leagues))
           names=[str(x.get("league_name","")) for x in leagues]
+          print("Exact competitions returned by this account:")
+          for name in names:
+              print("- "+name)
           for target in ["Premier League","Championship","La Liga","Bundesliga","Serie A","Ligue 1","PSL","Champions League","Europa League"]:
               hits=[n for n in names if target.casefold() in n.casefold()]
               print(target+": "+(", ".join(hits[:3]) if hits else "not listed"))
