@@ -1,4 +1,4 @@
-name: Verify API-Football connection
+name: Verify AllSportsAPI connection
 
 on:
   workflow_dispatch:
@@ -7,35 +7,39 @@ permissions:
   contents: read
 
 jobs:
-  verify-api:
+  verify:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
-      - name: Check API key without exposing it
+      - name: Check AllSportsAPI key and league access without exposing the key
         env:
-          API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
+          ALLSPORTS_API_KEY: ${{ secrets.ALLSPORTS_API_KEY }}
         run: |
-          if [ -z "$API_FOOTBALL_KEY" ]; then
-            echo "::error::Missing GitHub Actions secret API_FOOTBALL_KEY"
+          if [ -z "$ALLSPORTS_API_KEY" ]; then
+            echo "::error::Missing GitHub Actions secret ALLSPORTS_API_KEY"
             exit 1
           fi
-
-          response=$(curl --silent --show-error --fail-with-body \
-            --get "https://v3.football.api-sports.io/status" \
-            --header "x-apisports-key: $API_FOOTBALL_KEY")
-
-          echo "$response" | python3 -c '
-          import json,sys
-          data=json.load(sys.stdin)
-          errors=data.get("errors") or {}
-          if errors:
-              print("API-Football responded, but reported an account/key error:")
-              print(json.dumps(errors))
-              sys.exit(1)
-          account=data.get("response",{}).get("account",{})
-          subscription=data.get("response",{}).get("subscription",{})
-          requests=data.get("response",{}).get("requests",{})
-          print("API key accepted.")
-          print("Account:", account.get("firstname","account verified"))
-          print("Plan:", subscription.get("plan","not supplied"))
-          print("Requests today:", requests.get("current","unknown"), "/", requests.get("limit_day","unknown"))
-          '
+          python3 - <<'PY'
+          import json, os, urllib.parse, urllib.request, urllib.error
+          key=os.environ["ALLSPORTS_API_KEY"]
+          base="https://apiv2.allsportsapi.com/football/"
+          params=urllib.parse.urlencode({"met":"Leagues","APIkey":key})
+          req=urllib.request.Request(base+"?"+params,headers={"Accept":"application/json"})
+          try:
+              with urllib.request.urlopen(req,timeout=35) as r:
+                  data=json.loads(r.read().decode())
+          except urllib.error.HTTPError as e:
+              print("AllSportsAPI request failed with HTTP",e.code)
+              raise SystemExit(1)
+          if data.get("success") != 1:
+              print("AllSportsAPI rejected the request or returned an account error.")
+              print(json.dumps(data.get("error") or data.get("message") or "No details supplied"))
+              raise SystemExit(1)
+          leagues=data.get("result") or []
+          print("AllSportsAPI key accepted.")
+          print("Leagues available on this subscription:",len(leagues))
+          names=[str(x.get("league_name","")) for x in leagues]
+          for target in ["Premier League","Championship","La Liga","Bundesliga","Serie A","Ligue 1","PSL","Champions League","Europa League"]:
+              hits=[n for n in names if target.casefold() in n.casefold()]
+              print(target+": "+(", ".join(hits[:3]) if hits else "not listed"))
+          PY
