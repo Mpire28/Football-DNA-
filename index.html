@@ -120,7 +120,15 @@ function render(){
 }
 
 function percentile(values,p){if(!values.length)return 0;const a=[...values].sort((x,y)=>x-y);return a[Math.min(a.length-1,Math.floor((a.length-1)*p))];}
-function radarTeamMetric(t,key){return Number(t[key]||0);}
+function radarTeamMetric(t,key){
+ const recent=[...(t.matchLog||[])].sort((a,b)=>(b.date||'').localeCompare(a.date||'')).slice(0,10);
+ if(!recent.length)return 0;
+ if(key==='goalsForPerMatch')return recent.reduce((s,m)=>s+Number(m.goalsFor||0),0)/recent.length;
+ if(key==='failedToScorePct')return 100*recent.filter(m=>Number(m.goalsFor||0)===0).length/recent.length;
+ if(key==='cardAvg')return recent.reduce((s,m)=>s+Number(m.yellowCards||0)+Number(m.redCards||0),0)/recent.length;
+ if(key==='cornersPerMatch')return recent.reduce((s,m)=>s+Number(m.corners||0),0)/recent.length;
+ return Number(t[key]||0);
+}
 function renderRadar(){
  if(!db)return;
  const chosenDate=$('radarDate').value;
@@ -136,16 +144,16 @@ function renderRadar(){
  ];
  const teamMap=new Map(teams.map(t=>[String(t.teamId),t]));
  for(const c of categories){
-  const values=teams.map(t=>c.key==='cardAvg'?radarTeamMetric(t,'yellowCardsPerMatch')+radarTeamMetric(t,'redCardsPerMatch'):radarTeamMetric(t,c.key));
-  const cutoff=Math.max(c.minimum,percentile(values,c.pct));
   const picked=[];
   for(const f of fixtures){
+   const leagueTeams=teams.filter(t=>t.league===f.league);
+   const leagueValues=leagueTeams.map(t=>radarTeamMetric(t,c.key));
+   const cutoff=Math.max(c.minimum,percentile(leagueValues,c.pct));
    for(const [id,name,side] of [[f.homeTeamId,f.homeTeam,'Home'],[f.awayTeamId,f.awayTeam,'Away']]){
-    const t=teamMap.get(String(f.league===''?id:f.league+'-'+id))||teams.find(x=>x.team===name&&x.league===f.league);
+    const t=teamMap.get(String(id))||leagueTeams.find(x=>x.team===name);
     if(!t||Number(t.matches)<5)continue;
-    const value=c.key==='cardAvg'?radarTeamMetric(t,'yellowCardsPerMatch')+radarTeamMetric(t,'redCardsPerMatch'):radarTeamMetric(t,c.key);
-    const qualifies=c.key==='failedToScorePct'?value>=cutoff:value>=cutoff;
-    if(qualifies&&!picked.some(x=>x.teamId===t.teamId))picked.push({...t,radarValue:value,side});
+    const value=radarTeamMetric(t,c.key);
+    if(value>=cutoff&&!picked.some(x=>x.teamId===t.teamId))picked.push({...t,radarValue:value,side});
    }
   }
   picked.sort((a,b)=>b.radarValue-a.radarValue);
