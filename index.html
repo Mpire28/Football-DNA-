@@ -1,112 +1,124 @@
 <!doctype html>
-<html lang="en">
-<head>
+<html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#07130f"><meta name="description" content="Football DNA — discover the statistical identity of football teams.">
-<link rel="manifest" href="manifest.json"><title>Football DNA</title>
+<meta name="theme-color" content="#07130f"><meta name="description" content="Football DNA — explore football team performance patterns and match statistics.">
+<link rel="manifest" href="manifest.json"><title>Football DNA | Team Intelligence</title>
 <style>
-:root{--bg:#07130f;--panel:#101f19;--panel2:#162820;--line:#294237;--text:#f3f8f4;--muted:#9aafa3;--green:#b8f36b;--lime:#d8ff9a;--red:#ff8b82}
+:root{--bg:#07130f;--panel:#101f19;--panel2:#162820;--line:#294237;--text:#f3f8f4;--muted:#9aafa3;--green:#b8f36b;--lime:#d8ff9a;--red:#ff8b82;--amber:#e9c86e}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#1c3a2a 0,transparent 45%),var(--bg);color:var(--text);font:15px/1.5 Inter,system-ui,Segoe UI,sans-serif}
-header{max-width:1120px;margin:auto;padding:24px 22px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #20372c}
-.brand{display:flex;gap:12px;align-items:center;font-weight:900;letter-spacing:.08em}.mark{width:40px;height:40px;border-radius:12px;background:var(--green);color:#102016;display:grid;place-items:center;font-size:21px;font-weight:1000}
-.tag{color:var(--green);font-size:11px;letter-spacing:.16em;font-weight:800}
-main{max-width:1120px;margin:0 auto;padding:36px 22px 70px}.hero{display:flex;justify-content:space-between;gap:24px;align-items:end;margin-bottom:28px}.hero h1{font-size:clamp(32px,6vw,54px);line-height:1.02;margin:8px 0 12px;letter-spacing:-.04em}.hero p{color:var(--muted);max-width:590px;margin:0}.status{border:1px solid #4a683e;color:var(--green);padding:8px 12px;border-radius:99px;font-size:12px;white-space:nowrap}
-.controls,.panel{background:linear-gradient(145deg,var(--panel),#0d1a14);border:1px solid var(--line);border-radius:18px;padding:20px}.controls{display:grid;grid-template-columns:1.2fr 1fr 1fr auto;gap:14px;align-items:end;margin-bottom:18px}
-label{display:block;color:var(--muted);font-size:12px;margin-bottom:7px}select,button{font:inherit;border-radius:10px;padding:12px 13px;width:100%;border:1px solid #365346;background:#0b1812;color:var(--text)}button{background:var(--green);color:#102016;border:0;font-weight:850;cursor:pointer}button:hover{background:var(--lime)}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:16px 0}.panel h2{font-size:16px;margin:0 0 14px}.metric{font-size:32px;font-weight:900;letter-spacing:-.04em}.muted{color:var(--muted);font-size:12px}.metric-row{display:flex;justify-content:space-between;align-items:center;gap:12px}.pill{font-size:11px;color:var(--green);background:#203a29;padding:5px 8px;border-radius:99px}
-.bar{height:8px;background:#263b30;border-radius:99px;overflow:hidden;margin:9px 0 14px}.bar span{height:100%;display:block;background:linear-gradient(90deg,#80c94d,var(--green));border-radius:99px}
-.pattern{padding:12px 0;border-bottom:1px solid #263b30}.pattern:last-child{border:0}.pattern-top{display:flex;justify-content:space-between;gap:12px}.pattern strong{font-size:14px}.pattern b{color:var(--green)}
-.two{display:grid;grid-template-columns:1.1fr .9fr;gap:16px}.notice{border:1px solid #675b32;background:#292516;color:#e8dca8;border-radius:12px;padding:12px 14px;font-size:12px;margin-top:16px}
-footer{max-width:1120px;margin:auto;padding:0 22px 28px;color:#71877a;font-size:12px}
-@media(max-width:760px){.hero{display:block}.status{display:inline-block;margin-top:18px}.controls{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr}}
+header{max-width:1180px;margin:auto;padding:22px;border-bottom:1px solid #20372c;display:flex;align-items:center;justify-content:space-between}.brand{display:flex;gap:12px;align-items:center;font-weight:900;letter-spacing:.08em}.mark{width:42px;height:42px;border-radius:12px;background:var(--green);color:#102016;display:grid;place-items:center;font-size:22px;font-weight:1000}.tag{color:var(--green);font-size:11px;letter-spacing:.16em;font-weight:800}.muted{color:var(--muted);font-size:12px}
+main{max-width:1180px;margin:auto;padding:32px 22px 70px}.hero{display:flex;justify-content:space-between;gap:24px;align-items:end;margin-bottom:26px}.hero h1{font-size:clamp(32px,6vw,52px);line-height:1.02;margin:8px 0 12px;letter-spacing:-.04em}.hero p{color:var(--muted);max-width:620px;margin:0}.status{border:1px solid #4a683e;color:var(--green);padding:8px 12px;border-radius:99px;font-size:12px;white-space:nowrap}
+.controls,.panel{background:linear-gradient(145deg,var(--panel),#0d1a14);border:1px solid var(--line);border-radius:18px;padding:18px}.controls{display:grid;grid-template-columns:1.1fr 1.1fr 1.1fr auto;gap:12px;align-items:end;margin-bottom:16px}
+label{display:block;color:var(--muted);font-size:12px;margin-bottom:7px}select,button{font:inherit;border-radius:10px;padding:12px;width:100%;border:1px solid #365346;background:#0b1812;color:var(--text)}button{background:var(--green);color:#102016;border:0;font-weight:850;cursor:pointer}button:hover{background:var(--lime)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:14px 0}.panel h2{font-size:16px;margin:0 0 14px}.metric{font-size:30px;font-weight:900;letter-spacing:-.04em}.metric-sub{color:var(--muted);font-size:12px}.topline{display:flex;justify-content:space-between;align-items:center;gap:10px}.pill{font-size:11px;color:var(--green);background:#203a29;padding:5px 9px;border-radius:99px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0}.pattern{padding:11px 0;border-bottom:1px solid #263b30}.pattern:last-child{border:0}.pattern-top{display:flex;justify-content:space-between;gap:12px}.pattern strong{font-size:13px}.pattern b{color:var(--green)}.bar{height:7px;background:#263b30;border-radius:99px;overflow:hidden;margin:8px 0 5px}.bar span{height:100%;display:block;background:linear-gradient(90deg,#80c94d,var(--green));border-radius:99px;width:0}
+.form{display:flex;gap:6px}.form span{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;font-weight:900;font-size:12px;background:#25372c}.form .W{color:var(--green)}.form .D{color:var(--amber)}.form .L{color:var(--red)}
+.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:13px;min-width:560px}th,td{text-align:left;padding:11px 9px;border-bottom:1px solid #263b30;white-space:nowrap}th{color:var(--muted);font-size:11px;letter-spacing:.08em}td b{color:var(--green)}
+.notice{border:1px solid #675b32;background:#292516;color:#e8dca8;border-radius:12px;padding:12px 14px;font-size:12px;margin-top:14px}.compare-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.compare-box{background:var(--panel2);border-radius:12px;padding:14px}.compare-box h3{margin:0 0 8px;font-size:14px}.compare-box .big{font-size:23px;font-weight:900}
+footer{max-width:1180px;margin:auto;padding:0 22px 28px;color:#71877a;font-size:12px}
+@media(max-width:760px){.hero{display:block}.status{display:inline-block;margin-top:16px}.controls{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr}}
 @media(max-width:440px){.controls,.grid{grid-template-columns:1fr}.hero h1{font-size:38px}}
-</style></head>
-<body>
-<header><div class="brand"><div class="mark">D</div><div>FOOTBALL <span style="color:var(--green)">DNA</span><div class="tag">THE GAME, DECODED</div></div></div><span class="muted">BETA · LIVE DATA</span></header>
+</style></head><body>
+<header><div class="brand"><div class="mark">D</div><div>FOOTBALL <span style="color:var(--green)">DNA</span><div class="tag">THE GAME, DECODED</div></div></div><span class="muted">TEAM INTELLIGENCE · BETA</span></header>
 <main>
-<section class="hero"><div><div class="tag">TEAM PERFORMANCE INTELLIGENCE</div><h1>Every team has a<br><span style="color:var(--green)">statistical identity.</span></h1><p>Explore the patterns behind corners, cards, goals, attacking pressure and defensive behaviour. Turn match data into a clearer picture of how teams play.</p></div><div class="status" id="dataStatus">● CONNECTING TO LIVE DATA</div></section>
+<section class="hero"><div><div class="tag">TEAM PERFORMANCE INTELLIGENCE</div><h1>Every team has a<br><span style="color:var(--green)">statistical identity.</span></h1><p>Explore form, corners, cards, goals, shots and match patterns. Compare teams and inspect the matches behind the numbers.</p></div><div class="status" id="dataStatus">● LOADING DATA</div></section>
 <section class="controls">
 <div><label for="league">Competition</label><select id="league"><option>Premier League</option><option>Championship</option><option>La Liga</option><option>Bundesliga</option><option>Serie A</option><option>Ligue 1</option><option>PSL</option><option>Champions League</option><option>Europa League</option></select></div>
-<div><label for="team">Team</label><select id="team"><option value="">Loading teams…</option></select></div>
-<div><label for="period">Analysis window</label><select id="period"><option value="5" selected>Last 5 matches</option></select></div>
+<div><label for="team">Team</label><select id="team"><option>Loading teams…</option></select></div>
+<div><label for="compare">Compare with</label><select id="compare"><option value="">Choose a team</option></select></div>
 <div><button id="analyse">Analyse team</button></div>
 </section>
 <div class="grid">
-<article class="panel"><div class="muted">AVERAGE CORNERS</div><div class="metric" id="corners">—</div><div class="muted">per match · API data</div></article>
-<article class="panel"><div class="muted">AVERAGE CARDS</div><div class="metric" id="cards">—</div><div class="muted">yellow + red · per match</div></article>
-<article class="panel"><div class="muted">AVERAGE GOALS</div><div class="metric" id="goals">—</div><div class="muted">scored per match · API data</div></article>
+<article class="panel"><div class="muted">CORNERS PER MATCH</div><div class="metric" id="corners">—</div><div class="metric-sub">team corners won</div></article>
+<article class="panel"><div class="muted">CARDS PER MATCH</div><div class="metric" id="cards">—</div><div class="metric-sub">yellow + red cards</div></article>
+<article class="panel"><div class="muted">GOALS SCORED / MATCH</div><div class="metric" id="goals">—</div><div class="metric-sub">team scoring average</div></article>
+<article class="panel"><div class="muted">SHOTS ON TARGET</div><div class="metric" id="shots">—</div><div class="metric-sub">per match</div></article>
+<article class="panel"><div class="muted">FOULS COMMITTED</div><div class="metric" id="fouls">—</div><div class="metric-sub">per match</div></article>
+<article class="panel"><div class="muted">GOALS CONCEDED</div><div class="metric" id="conceded">—</div><div class="metric-sub">per match</div></article>
 </div>
 <section class="two">
-<article class="panel"><h2>Team DNA · common match patterns</h2>
-<div class="pattern"><div class="pattern-top"><strong>Average corners</strong><b id="cornerLabel">—</b></div><div class="bar"><span id="cornerBar" style="width:0%"></span></div><div class="muted">Corners won per match (provider team total)</div></div>
-<div class="pattern"><div class="pattern-top"><strong>Receives cards</strong><b id="cardLabel">—</b></div><div class="bar"><span id="cardBar" style="width:0%"></span></div><div class="muted">Matches with at least one card recorded</div></div>
-<div class="pattern"><div class="pattern-top"><strong>Scores at least once</strong><b id="scoreLabel">—</b></div><div class="bar"><span id="scoreBar" style="width:0%"></span></div><div class="muted">Share of matches in which the team scored</div></div>
-<div class="pattern"><div class="pattern-top"><strong>Over 2.5 total goals</strong><b id="overLabel">—</b></div><div class="bar"><span id="overBar" style="width:0%"></span></div><div class="muted">Share of matches with 3+ combined goals</div></div>
+<article class="panel"><div class="topline"><h2>Recent form</h2><span class="pill" id="sampleSize">0 matches</span></div><div class="form" id="form"></div><p class="muted" id="record">Win / draw / loss record</p>
+<div class="pattern"><div class="pattern-top"><strong>Scored in a match</strong><b id="scorePct">—</b></div><div class="bar"><span id="scoreBar"></span></div></div>
+<div class="pattern"><div class="pattern-top"><strong>Both teams scored</strong><b id="bttsPct">—</b></div><div class="bar"><span id="bttsBar"></span></div></div>
+<div class="pattern"><div class="pattern-top"><strong>Over 2.5 total goals</strong><b id="overPct">—</b></div><div class="bar"><span id="overBar"></span></div></div>
+<div class="pattern"><div class="pattern-top"><strong>Team kept a clean sheet</strong><b id="cleanPct">—</b></div><div class="bar"><span id="cleanBar"></span></div></div>
 </article>
-<article class="panel"><h2>What the numbers suggest</h2><p id="insight" style="font-size:16px;line-height:1.7">Loading verified match statistics…</p><div class="notice" id="dataNote">Live statistics are descriptive, not predictions. Always check sample size and missing provider coverage.</div></article>
+<article class="panel"><h2>Home and away profile</h2><div class="compare-grid">
+<div class="compare-box"><h3>Home</h3><div class="big" id="homeGoals">—</div><div class="muted">goals scored / match</div><p class="muted" id="homeRecord"></p></div>
+<div class="compare-box"><h3>Away</h3><div class="big" id="awayGoals">—</div><div class="muted">goals scored / match</div><p class="muted" id="awayRecord"></p></div>
+</div><div class="notice" id="insight">Loading team analysis…</div></article>
 </section>
-</main><footer>Football DNA · Built for deeper understanding of the game. Statistics are descriptive, not guarantees of future results.</footer>
+<section class="panel" style="margin-top:14px"><div class="topline"><h2>Team comparison</h2><span class="muted">Same competition</span></div><div id="comparison" class="muted">Choose another team above to compare profiles.</div></section>
+<section class="panel" style="margin-top:14px"><div class="topline"><h2>Recent match history</h2><span class="muted" id="historyLabel">Match-level data</span></div><div class="table-wrap"><table><thead><tr><th>DATE</th><th>OPPONENT</th><th>RESULT</th><th>CORNERS</th><th>YELLOW</th><th>RED</th><th>SHOTS ON TARGET</th></tr></thead><tbody id="matchRows"><tr><td colspan="7" class="muted">Waiting for data…</td></tr></tbody></table></div></section>
+<div class="notice" id="dataNote">Statistics are descriptive, not predictions. Check the sample size and season before drawing conclusions.</div>
+</main><footer>Football DNA · Statistical research and match insight. No statistic guarantees a future result.</footer>
 <script>
-let footballData=null;
+let db=null;
 const $=id=>document.getElementById(id);
 const fmt=n=>Number(n||0).toFixed(2);
-function pct(n){return Math.max(0,Math.min(100,Number(n)||0));}
-function setBar(id,value){$(id).style.width=pct(value)+'%';}
-function renderTeam(){
- if(!footballData)return;
- const leagueName=$('league').value;
- const choices=footballData.teams.filter(t=>t.league===leagueName);
- const selectedId=$('team').value;
- const team=choices.find(t=>String(t.teamId)===selectedId)||choices[0];
- if(!team){$('insight').textContent='No team statistics are available for this competition yet. Try another competition or refresh the data.';return;}
- $('team').value=String(team.teamId);
- $('corners').textContent=fmt(team.cornersPerMatch);
- $('cards').textContent=fmt(team.yellowCardsPerMatch+team.redCardsPerMatch);
- $('goals').textContent=fmt(team.goalsForPerMatch);
- const cardPct=team.cardMatchesPct||0;
- $('cornerLabel').textContent=fmt(team.cornersPerMatch)+' / match';
- $('cardLabel').textContent=cardPct+'% of matches';
- $('scoreLabel').textContent=(team.scoredMatchesPct||0)+'%';
- $('overLabel').textContent=(team.over25MatchesPct||0)+'%';
- setBar('cornerBar',team.cornersPerMatch/12*100);
- setBar('cardBar',cardPct);
- setBar('scoreBar',team.scoredMatchesPct);
- setBar('overBar',team.over25MatchesPct);
- const sample=team.matches;
- $('insight').textContent=team.team+' recorded '+fmt(team.cornersPerMatch)+' corners, '+fmt(team.yellowCardsPerMatch)+' yellow cards and '+fmt(team.goalsForPerMatch)+' goals per match across '+sample+' recent completed matches. It scored in '+(team.scoredMatchesPct||0)+'% of those matches and went over 2.5 total goals in '+(team.over25MatchesPct||0)+'%. These are descriptive trends, not a forecast.';
- $('dataNote').textContent='Sample: '+sample+' completed matches · '+team.league+' · season '+footballData.season+'. Generated '+new Date(footballData.generatedAt).toLocaleString()+'. Values depend on statistics supplied by API-Football.';
+const safe=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function bar(id,v){$(id).style.width=Math.max(0,Math.min(100,Number(v)||0))+'%';}
+function current(){return db?.teams.find(t=>String(t.teamId)===$('team').value);}
+function renderCompare(){
+ const a=current(),b=db?.teams.find(t=>String(t.teamId)===$('compare').value);
+ if(!a||!b){$('comparison').textContent='Choose another team above to compare corners, cards, goals and scoring trends.';return;}
+ const rows=[['Corners / match','cornersPerMatch'],['Cards / match','cardAvg'],['Goals / match','goalsForPerMatch'],['Shots on target / match','shotsOnTargetPerMatch'],['Scored in matches','scoredMatchesPct'],['Over 2.5 goals','over25MatchesPct']];
+ $('comparison').innerHTML='<div class="table-wrap"><table><thead><tr><th>METRIC</th><th>'+safe(a.team)+'</th><th>'+safe(b.team)+'</th></tr></thead><tbody>'+rows.map(([label,key])=>{const av=key==='cardAvg'?a.yellowCardsPerMatch+a.redCardsPerMatch:a[key]||0;const bv=key==='cardAvg'?b.yellowCardsPerMatch+b.redCardsPerMatch:b[key]||0;return '<tr><td>'+label+'</td><td><b>'+fmt(av)+(key.endsWith('Pct')?'%':'')+'</b></td><td><b>'+fmt(bv)+(key.endsWith('Pct')?'%':'')+'</b></td></tr>';}).join('')+'</tbody></table></div>';
+}
+function render(){
+ const t=current();if(!t)return;
+ $('corners').textContent=fmt(t.cornersPerMatch);
+ $('cards').textContent=fmt(t.yellowCardsPerMatch+t.redCardsPerMatch);
+ $('goals').textContent=fmt(t.goalsForPerMatch);
+ $('shots').textContent=fmt(t.shotsOnTargetPerMatch);
+ $('fouls').textContent=fmt(t.foulsPerMatch);
+ $('conceded').textContent=fmt(t.goalsAgainstPerMatch);
+ $('sampleSize').textContent=t.matches+' matches in sample';
+ $('form').innerHTML=(t.form||'').split('').map(x=>'<span class="'+x+'">'+x+'</span>').join('')||'<span>—</span>';
+ $('record').textContent=t.wins+' wins · '+t.draws+' draws · '+t.losses+' losses';
+ $('scorePct').textContent=(t.scoredMatchesPct||0)+'%';bar('scoreBar',t.scoredMatchesPct);
+ $('bttsPct').textContent=(t.bttsMatchesPct||0)+'%';bar('bttsBar',t.bttsMatchesPct);
+ $('overPct').textContent=(t.over25MatchesPct||0)+'%';bar('overBar',t.over25MatchesPct);
+ $('cleanPct').textContent=(t.cleanSheetsPct||0)+'%';bar('cleanBar',t.cleanSheetsPct);
+ $('homeGoals').textContent=fmt(t.home.goalsForPerMatch);
+ $('awayGoals').textContent=fmt(t.away.goalsForPerMatch);
+ $('homeRecord').textContent=t.home.matches+' sampled matches · '+t.home.winPct+'% wins';
+ $('awayRecord').textContent=t.away.matches+' sampled matches · '+t.away.winPct+'% wins';
+ $('insight').textContent=t.team+' averages '+fmt(t.cornersPerMatch)+' corners, '+fmt(t.yellowCardsPerMatch+t.redCardsPerMatch)+' cards and '+fmt(t.goalsForPerMatch)+' goals per match in '+t.matches+' sampled matches. It scored in '+t.scoredMatchesPct+'% and kept a clean sheet in '+t.cleanSheetsPct+'% of this sample.';
+ const logs=t.matchLog||[];
+ $('matchRows').innerHTML=logs.length?logs.map(m=>'<tr><td>'+safe((m.date||'').slice(0,10))+'</td><td>'+safe(m.opponent)+'</td><td><b>'+m.goalsFor+'–'+m.goalsAgainst+' ('+m.result+')</b></td><td>'+m.corners+'</td><td>'+m.yellowCards+'</td><td>'+m.redCards+'</td><td>'+m.shotsOnTarget+'</td></tr>').join(''):'<tr><td colspan="7">No match log available.</td></tr>';
+ $('historyLabel').textContent=logs.length+' recorded matches';
+ renderCompare();
 }
 function populateTeams(){
- const leagueName=$('league').value;
- const choices=footballData.teams.filter(t=>t.league===leagueName);
- $('team').innerHTML=choices.map(t=>'<option value="'+t.teamId+'">'+t.team+'</option>').join('');
- renderTeam();
+ const league=$('league').value;
+ const list=db.teams.filter(t=>t.league===league).sort((a,b)=>a.team.localeCompare(b.team));
+ $('team').innerHTML=list.map(t=>'<option value="'+t.teamId+'">'+safe(t.team)+'</option>').join('');
+ $('compare').innerHTML='<option value="">Choose a team</option>'+list.map(t=>'<option value="'+t.teamId+'">'+safe(t.team)+'</option>').join('');
+ render();
 }
-async function loadData(){
+async function load(){
  try{
-  const response=await fetch('./data/football-data.json?ts='+Date.now(),{cache:'no-store'});
-  if(!response.ok)throw new Error('No live data snapshot has been published yet.');
-  footballData=await response.json();
-  if(!footballData.teams||!footballData.teams.length)throw new Error('The provider returned no team statistics yet.');
-  const available=[...new Set(footballData.teams.map(t=>t.league))];
-  const leagueSelect=$('league');
-  [...leagueSelect.options].forEach(o=>o.disabled=!available.includes(o.textContent));
-  const firstAvailable=available[0];
-  if(!available.includes(leagueSelect.value))leagueSelect.value=firstAvailable;
+  const res=await fetch('./data/football-data.json?ts='+Date.now(),{cache:'no-store'});
+  if(!res.ok)throw new Error('The statistics snapshot has not been published.');
+  db=await res.json();
+  if(!db.teams?.length)throw new Error((db.warnings||[]).join(' ')||'No teams were returned by the data provider.');
+  const available=[...new Set(db.teams.map(t=>t.league))];
+  [...$('league').options].forEach(o=>o.disabled=!available.includes(o.textContent));
+  if(!available.includes($('league').value))$('league').value=available[0];
   populateTeams();
-  $('dataStatus').textContent='● LIVE DATA · '+footballData.matchesProcessed+' MATCHES';
-  if(footballData.warnings&&footballData.warnings.length){
-    $('dataNote').textContent+=' Some competitions could not be fully refreshed; see repository Actions logs.';
-  }
- }catch(error){
-  $('dataStatus').textContent='● DATA NOT PUBLISHED';
-  $('insight').textContent=error.message+' Open GitHub Actions and run “Refresh Football DNA statistics”.';
-  $('dataNote').textContent='The API key is not exposed in this website. Only the generated statistics file is public.';
+  $('dataStatus').textContent='● DATA LOADED · '+db.matchesProcessed+' FIXTURES';
+  $('dataNote').textContent='Season '+db.season+' snapshot · '+db.matchesProcessed+' completed fixtures processed · generated '+new Date(db.generatedAt).toLocaleString()+'. Current API plan may restrict available seasons. This is historical data, not live 2026/27 form.';
+ }catch(e){
+  $('dataStatus').textContent='● DATA NEEDS ATTENTION';
+  $('insight').textContent=e.message;
+  $('dataNote').textContent='Open GitHub Actions → Refresh Football DNA statistics and inspect the run log. The API key is not exposed in this website.';
  }
 }
 $('league').addEventListener('change',populateTeams);
-$('team').addEventListener('change',renderTeam);
-$('analyse').addEventListener('click',renderTeam);
-loadData();
+$('team').addEventListener('change',render);
+$('compare').addEventListener('change',renderCompare);
+$('analyse').addEventListener('click',render);
+load();
 if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 </script></body></html>
