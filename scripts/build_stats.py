@@ -23,6 +23,8 @@ STAT_ALIASES = {
     "shotsOnTarget": ["shots on goal", "shots on target"],
     "totalShots": ["shots total", "total shots"],
     "fouls": ["fouls", "fouls committed"],
+    "yellowCards": ["yellow cards"],
+    "redCards": ["red cards"],
 }
 
 def norm(v):
@@ -136,7 +138,8 @@ def main():
                 shots = stats.get("shotsOnTarget", (0,0))[0 if side=="home" else 1]
                 total = stats.get("totalShots", (0,0))[0 if side=="home" else 1]
                 fouls = stats.get("fouls", (0,0))[0 if side=="home" else 1]
-                yc, rc = yellow[side], red[side]
+                yc = stats.get("yellowCards", (yellow["home"], yellow["away"]))[0 if side=="home" else 1]
+                rc = stats.get("redCards", (red["home"], red["away"]))[0 if side=="home" else 1]
                 rec["corners"] += corners; rec["yellowCards"] += yc; rec["redCards"] += rc
                 rec["shotsOnTarget"] += shots; rec["totalShots"] += total; rec["fouls"] += fouls
                 rec["cornerMatches"] += int(corners > 0); rec["cardMatches"] += int(yc+rc > 0)
