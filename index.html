@@ -22,43 +22,91 @@ footer{max-width:1120px;margin:auto;padding:0 22px 28px;color:#71877a;font-size:
 @media(max-width:440px){.controls,.grid{grid-template-columns:1fr}.hero h1{font-size:38px}}
 </style></head>
 <body>
-<header><div class="brand"><div class="mark">D</div><div>FOOTBALL <span style="color:var(--green)">DNA</span><div class="tag">THE GAME, DECODED</div></div></div><span class="muted">BETA · v0.1</span></header>
+<header><div class="brand"><div class="mark">D</div><div>FOOTBALL <span style="color:var(--green)">DNA</span><div class="tag">THE GAME, DECODED</div></div></div><span class="muted">BETA · LIVE DATA</span></header>
 <main>
-<section class="hero"><div><div class="tag">TEAM PERFORMANCE INTELLIGENCE</div><h1>Every team has a<br><span style="color:var(--green)">statistical identity.</span></h1><p>Explore the patterns behind corners, cards, goals, attacking pressure and defensive behaviour. Turn match data into a clearer picture of how teams play.</p></div><div class="status">● FOUNDATION BUILD</div></section>
+<section class="hero"><div><div class="tag">TEAM PERFORMANCE INTELLIGENCE</div><h1>Every team has a<br><span style="color:var(--green)">statistical identity.</span></h1><p>Explore the patterns behind corners, cards, goals, attacking pressure and defensive behaviour. Turn match data into a clearer picture of how teams play.</p></div><div class="status" id="dataStatus">● CONNECTING TO LIVE DATA</div></section>
 <section class="controls">
 <div><label for="league">Competition</label><select id="league"><option>Premier League</option><option>Championship</option><option>La Liga</option><option>Bundesliga</option><option>Serie A</option><option>Ligue 1</option><option>PSL</option><option>Champions League</option><option>Europa League</option></select></div>
-<div><label for="team">Team</label><select id="team"><option>Arsenal</option><option>Liverpool</option><option>Manchester City</option><option>Manchester United</option><option>Chelsea</option><option>Tottenham</option><option>Newcastle United</option><option>Aston Villa</option></select></div>
-<div><label for="period">Analysis window</label><select id="period"><option value="5">Last 5 matches</option><option value="10" selected>Last 10 matches</option><option value="20">Last 20 matches</option><option value="season">Current season</option></select></div>
+<div><label for="team">Team</label><select id="team"><option value="">Loading teams…</option></select></div>
+<div><label for="period">Analysis window</label><select id="period"><option value="5" selected>Last 5 matches</option></select></div>
 <div><button id="analyse">Analyse team</button></div>
 </section>
 <div class="grid">
-<article class="panel"><div class="muted">AVERAGE CORNERS</div><div class="metric" id="corners">6.2</div><div class="muted">per match · illustrative</div></article>
-<article class="panel"><div class="muted">AVERAGE CARDS</div><div class="metric" id="cards">2.1</div><div class="muted">per match · illustrative</div></article>
-<article class="panel"><div class="muted">AVERAGE GOALS</div><div class="metric" id="goals">1.8</div><div class="muted">scored per match · illustrative</div></article>
+<article class="panel"><div class="muted">AVERAGE CORNERS</div><div class="metric" id="corners">—</div><div class="muted">per match · API data</div></article>
+<article class="panel"><div class="muted">AVERAGE CARDS</div><div class="metric" id="cards">—</div><div class="muted">yellow + red · per match</div></article>
+<article class="panel"><div class="muted">AVERAGE GOALS</div><div class="metric" id="goals">—</div><div class="muted">scored per match · API data</div></article>
 </div>
 <section class="two">
 <article class="panel"><h2>Team DNA · common match patterns</h2>
-<div class="pattern"><div class="pattern-top"><strong>Wins the corner count</strong><b>Frequent</b></div><div class="bar"><span style="width:78%"></span></div><div class="muted">Share of matches with more corners than the opponent</div></div>
-<div class="pattern"><div class="pattern-top"><strong>Receives yellow cards</strong><b>Moderate</b></div><div class="bar"><span style="width:46%"></span></div><div class="muted">Disciplinary trend across the selected window</div></div>
-<div class="pattern"><div class="pattern-top"><strong>Scores at least once</strong><b>Frequent</b></div><div class="bar"><span style="width:84%"></span></div><div class="muted">Matches with one or more goals scored</div></div>
-<div class="pattern"><div class="pattern-top"><strong>Over 2.5 total goals</strong><b>Occasional</b></div><div class="bar"><span style="width:57%"></span></div><div class="muted">Matches with three or more combined goals</div></div>
+<div class="pattern"><div class="pattern-top"><strong>Average corners</strong><b id="cornerLabel">—</b></div><div class="bar"><span id="cornerBar" style="width:0%"></span></div><div class="muted">Corners won per match (provider team total)</div></div>
+<div class="pattern"><div class="pattern-top"><strong>Receives cards</strong><b id="cardLabel">—</b></div><div class="bar"><span id="cardBar" style="width:0%"></span></div><div class="muted">Matches with at least one card recorded</div></div>
+<div class="pattern"><div class="pattern-top"><strong>Scores at least once</strong><b id="scoreLabel">—</b></div><div class="bar"><span id="scoreBar" style="width:0%"></span></div><div class="muted">Share of matches in which the team scored</div></div>
+<div class="pattern"><div class="pattern-top"><strong>Over 2.5 total goals</strong><b id="overLabel">—</b></div><div class="bar"><span id="overBar" style="width:0%"></span></div><div class="muted">Share of matches with 3+ combined goals</div></div>
 </article>
-<article class="panel"><h2>What the numbers suggest</h2><p id="insight" style="font-size:16px;line-height:1.7">This sample profile suggests a team that creates attacking pressure and regularly forces corners. Check opponent strength, home/away splits and recent form before drawing conclusions.</p><div class="notice">DEMO DATA: These figures are illustrative placeholders, not live team statistics or betting predictions. Live analysis will be enabled after a football data provider API is connected.</div></article>
+<article class="panel"><h2>What the numbers suggest</h2><p id="insight" style="font-size:16px;line-height:1.7">Loading verified match statistics…</p><div class="notice" id="dataNote">Live statistics are descriptive, not predictions. Always check sample size and missing provider coverage.</div></article>
 </section>
 </main><footer>Football DNA · Built for deeper understanding of the game. Statistics are descriptive, not guarantees of future results.</footer>
 <script>
-const profiles={
-'Arsenal':[6.2,2.1,1.8], 'Liverpool':[6.8,1.8,2.1], 'Manchester City':[6.5,1.5,2.2],
-'Manchester United':[5.1,2.3,1.5], 'Chelsea':[5.7,2.4,1.7], 'Tottenham':[5.9,2.2,1.9],
-'Newcastle United':[5.8,2.0,1.8], 'Aston Villa':[5.4,2.1,1.7]
-};
-document.getElementById('analyse').addEventListener('click',()=>{
- const t=document.getElementById('team').value, l=document.getElementById('league').value, p=document.getElementById('period').value;
- const d=profiles[t]||[5.4,2.0,1.6];
- document.getElementById('corners').textContent=d[0].toFixed(1);
- document.getElementById('cards').textContent=d[1].toFixed(1);
- document.getElementById('goals').textContent=d[2].toFixed(1);
- document.getElementById('insight').textContent=t+' profile selected in '+l+'. This preview uses illustrative sample values for '+(p==='season'?'the season': 'the last '+p+' matches')+'. Once live match data is connected, this section will explain recurring strengths, weaknesses and statistical tendencies.';
-});
-if('serviceWorker' in navigator) window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+let footballData=null;
+const $=id=>document.getElementById(id);
+const fmt=n=>Number(n||0).toFixed(2);
+function pct(n){return Math.max(0,Math.min(100,Number(n)||0));}
+function setBar(id,value){$(id).style.width=pct(value)+'%';}
+function renderTeam(){
+ if(!footballData)return;
+ const leagueName=$('league').value;
+ const choices=footballData.teams.filter(t=>t.league===leagueName);
+ const selectedId=$('team').value;
+ const team=choices.find(t=>String(t.teamId)===selectedId)||choices[0];
+ if(!team){$('insight').textContent='No team statistics are available for this competition yet. Try another competition or refresh the data.';return;}
+ $('team').value=String(team.teamId);
+ $('corners').textContent=fmt(team.cornersPerMatch);
+ $('cards').textContent=fmt(team.yellowCardsPerMatch+team.redCardsPerMatch);
+ $('goals').textContent=fmt(team.goalsForPerMatch);
+ const cardPct=team.cardMatchesPct||0;
+ $('cornerLabel').textContent=fmt(team.cornersPerMatch)+' / match';
+ $('cardLabel').textContent=cardPct+'% of matches';
+ $('scoreLabel').textContent=(team.scoredMatchesPct||0)+'%';
+ $('overLabel').textContent=(team.over25MatchesPct||0)+'%';
+ setBar('cornerBar',team.cornersPerMatch/12*100);
+ setBar('cardBar',cardPct);
+ setBar('scoreBar',team.scoredMatchesPct);
+ setBar('overBar',team.over25MatchesPct);
+ const sample=team.matches;
+ $('insight').textContent=team.team+' recorded '+fmt(team.cornersPerMatch)+' corners, '+fmt(team.yellowCardsPerMatch)+' yellow cards and '+fmt(team.goalsForPerMatch)+' goals per match across '+sample+' recent completed matches. It scored in '+(team.scoredMatchesPct||0)+'% of those matches and went over 2.5 total goals in '+(team.over25MatchesPct||0)+'%. These are descriptive trends, not a forecast.';
+ $('dataNote').textContent='Sample: '+sample+' completed matches · '+team.league+' · season '+footballData.season+'. Generated '+new Date(footballData.generatedAt).toLocaleString()+'. Values depend on statistics supplied by API-Football.';
+}
+function populateTeams(){
+ const leagueName=$('league').value;
+ const choices=footballData.teams.filter(t=>t.league===leagueName);
+ $('team').innerHTML=choices.map(t=>'<option value="'+t.teamId+'">'+t.team+'</option>').join('');
+ renderTeam();
+}
+async function loadData(){
+ try{
+  const response=await fetch('./data/football-data.json?ts='+Date.now(),{cache:'no-store'});
+  if(!response.ok)throw new Error('No live data snapshot has been published yet.');
+  footballData=await response.json();
+  if(!footballData.teams||!footballData.teams.length)throw new Error('The provider returned no team statistics yet.');
+  const available=[...new Set(footballData.teams.map(t=>t.league))];
+  const leagueSelect=$('league');
+  [...leagueSelect.options].forEach(o=>o.disabled=!available.includes(o.textContent));
+  const firstAvailable=available[0];
+  if(!available.includes(leagueSelect.value))leagueSelect.value=firstAvailable;
+  populateTeams();
+  $('dataStatus').textContent='● LIVE DATA · '+footballData.matchesProcessed+' MATCHES';
+  if(footballData.warnings&&footballData.warnings.length){
+    $('dataNote').textContent+=' Some competitions could not be fully refreshed; see repository Actions logs.';
+  }
+ }catch(error){
+  $('dataStatus').textContent='● DATA NOT PUBLISHED';
+  $('insight').textContent=error.message+' Open GitHub Actions and run “Refresh Football DNA statistics”.';
+  $('dataNote').textContent='The API key is not exposed in this website. Only the generated statistics file is public.';
+ }
+}
+$('league').addEventListener('change',populateTeams);
+$('team').addEventListener('change',renderTeam);
+$('analyse').addEventListener('click',renderTeam);
+loadData();
+if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 </script></body></html>
