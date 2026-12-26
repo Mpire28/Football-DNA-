@@ -111,7 +111,7 @@ def main():
             future = api({"met":"Fixtures", "leagueId":league["id"],
                           "from":today.isoformat(), "to":future_end.isoformat(),
                           "timezone":"Africa/Johannesburg"})
-            for f in future if isinstance(future, list) else []:
+            for f in (future if isinstance(future, list) else []):
                 if (f.get("event_date") or "") < today.isoformat():
                     continue
                 if score(f.get("event_final_result")):
